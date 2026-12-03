@@ -254,7 +254,7 @@ function draw(){
   $('#ttl').textContent=f=='todo'?'Todos los productos':'Para '+MENU.find(m=>m[0]==f)[1].toLowerCase();
   const h=P.map((x,i)=>!show(x)?'':`<article class="card${x.est=='vendido'?' sold':''}">
     <div class="ph"><div class="badges">${x.est?`<span class="badge st">${x.est=='vendido'?'Vendido':'Reservado'}</span>`:''}${x.c=='navidad'?'<span class="badge x">Navidad</span>':''}${x.b?`<span class="badge${x.b=='Nuevo'?' n':''}">${esc(x.b)}</span>`:''}</div>
-    <img src="fotos/${x.f}.jpg" alt="${esc(x.n)}" loading="lazy"></div>
+    <img src="fotos/${x.f}.jpg?v=2" alt="${esc(x.n)}" loading="lazy"></div>
     <h3>${esc(x.n)}</h3><div class="art-n">Art. ${x.a}</div><div class="price">${money(x.p)}</div>
     ${x.s.length==1?`<div class="one">Talle ${esc(x.s[0])} · prenda única</div>`:`<div class="sizes" data-i="${i}">${x.s.map(s=>`<button aria-pressed="${pick[i]==s}">${esc(s)}</button>`).join('')}</div>`}
     ${x.est=='vendido'?'<span class="wa off">Vendido</span>':`<a class="wa" href="${wa(msg(x,i))}" target="_blank" rel="noopener">${x.est=='reservado'?'Avisarme si se libera':pick[i]?'Consultar talle '+esc(pick[i]):'Consultar'}</a>`}</article>`).join('');
