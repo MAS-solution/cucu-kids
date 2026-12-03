@@ -133,10 +133,9 @@ footer p{margin:0 0 6px;color:var(--muted)}
   <div class="art"><img src="fotos/perchero.jpg" alt="Ropita de bebé colgada en un perchero"><svg class="peek" aria-hidden="true"><use href="#frog"/></svg></div>
 </div></section>
 
-<section class="sec"><div class="wrap"><h2>Comprá por categoría</h2><div class="cats" id="cats"></div></div></section>
 
-<main class="sec" id="cat" style="padding-top:0"><div class="wrap">
-  <div class="bar"><h2 id="ttl">Todos los productos</h2><span class="note">Fotos de ejemplo (Unsplash), prendas y precios de muestra: se reemplazan por los de ustedes.</span></div>
+<main class="sec" id="cat"><div class="wrap">
+  <div class="bar"><h2 id="ttl">Todos los productos</h2></div>
   <div class="grid" id="grid"></div>
 </div></main>
 
@@ -184,16 +183,7 @@ const PAL=[
 // est: '' disponible | 'reservado' | 'vendido' (prendas únicas)
 // g: bebes | ninas | ninos | todos ; c: verano | navidad ; b: badge
 const P=[
-  {a:101,n:'Vestido blanco de lino',p:18900,g:'ninas',c:'verano',s:['2','4','6','8'],f:'vestido',b:'Nuevo'},
-  {a:102,n:'Body de algodón',p:8900,g:'bebes',c:'verano',s:['0-3 m','3-6 m','6-12 m'],f:'body'},
-  {a:103,n:'Remera blanca básica',p:7900,g:'ninos',c:'verano',s:['2','4','6','8','10'],f:'remera'},
-  {a:104,n:'Vestido estampado',p:16500,g:'ninas',c:'verano',s:['4'],f:'vestidos',est:'reservado'},
-  {a:105,n:'Conjuntos pastel de bebé',p:13900,g:'bebes',c:'verano',s:['0-3 m','3-6 m','6-12 m','12-18 m'],f:'perchero2',b:'Nuevo'},
-  {a:106,n:'Remera gris melange',p:8500,g:'ninos',c:'verano',s:['4','6','8','10','12'],f:'camisa'},
-  {a:107,n:'Sombrero de paja con cinta',p:7800,g:'todos',c:'verano',s:['S','M'],f:'sombreros'},
-  {a:108,n:'Capelina de paja',p:9200,g:'ninas',c:'verano',s:['Único'],f:'sombrero',est:'vendido'},
-  {a:109,n:'Ajuar de bebé',p:24500,g:'bebes',c:'verano',s:['0-3 m','3-6 m'],f:'canasta'},
-  {a:110,n:'Traje de Papá Noel',p:21900,g:'todos',c:'navidad',s:['2','4','6'],f:'papanoel'}];
+  {a:101,n:'Traje de baño 2 piezas',p:25000,g:'bebes',c:'verano',s:['12-18 m'],f:'art101',b:'Nuevo'}];
 const FONTS=[
   {n:'Quicksand',d:'redondeada y suave',h:'Quicksand',b:'Quicksand',w:700},
   {n:'Josefin',d:'fina y delicada',h:'Josefin Sans',b:'Nunito Sans',w:600},
@@ -243,10 +233,8 @@ function setName(i){const ic=NAMES[i][0];document.querySelectorAll('.logo use,.p
 function setFont(i){const t=FONTS[i];root.style.setProperty('--fh',`'${t.h}',sans-serif`);root.style.setProperty('--fb',`'${t.b}',sans-serif`);root.style.setProperty('--fw',t.w);
   document.querySelectorAll('.fs').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));try{localStorage.setItem('font',i)}catch(e){}}
 $('#menu').innerHTML=MENU.map(([k,l])=>`<button data-k="${k}"${k=='navidad'?' class="red"':''}>${l}</button>`).join('');
-$('#cats').innerHTML=CATS.map(([k,l,d,i])=>`<button class="cat" data-k="${k}"><div class="ph"><img src="fotos/${i}.jpg" alt="" loading="lazy"></div><b>${l}</b><small>${d}</small></button>`).join('');
 function go(k,scroll){f=k;draw();if(scroll)$('#cat').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 $('#menu').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.k,true)});
-$('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(b)go(b.dataset.k,true)});
 const show=x=>f=='todo'||x.c==f||x.g==f||(x.g=='todos'&&['bebes','ninas','ninos'].includes(f));
 function msg(x,i){const t=pick[i]||(x.s.length==1?x.s[0]:null);return `Hola! Me interesa el Art. ${x.a}: ${x.n} (${money(x.p)})${t?', talle '+t:''}. ${x.est=='reservado'?'Está reservado, ¿me avisan si se libera?':'¿Está disponible? ¿Puedo pasar a verlo?'}`+(SITE?`\n\nFoto: ${SITE.replace(/\/?$/,'/')}fotos/${x.f}.jpg`:'')}
 function draw(){
