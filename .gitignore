@@ -1,2 +1,8 @@
 fotos-nuevas/
 procesar_foto.py
+*.xlsx
+excel_precios.py
+quitar_percha.py
+video/
+portada_fondos.py
+__pycache__/
