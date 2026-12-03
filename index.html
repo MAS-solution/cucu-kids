@@ -59,7 +59,7 @@ nav.menu .red{color:var(--xmas)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:20px;min-height:clamp(300px,38vw,440px)}
 .hero h1{font-size:clamp(36px,5.4vw,56px)}
 .hero p{font-size:17px;color:var(--muted);margin:14px 0 24px;max-width:28em}
-.hero .art{align-self:center;margin-block:clamp(20px,3vw,36px);border-radius:24px;overflow:hidden;aspect-ratio:1/1;max-height:520px}.hero .art img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .art{align-self:center;margin-block:clamp(20px,3vw,36px);border-radius:24px;overflow:hidden;aspect-ratio:1/1;max-height:520px}.hero .art img{width:100%;height:100%;object-fit:cover;display:block}.hero .art .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}.hero .art .sl.on{opacity:1}.hero .art .peek{z-index:2}
 .sway{transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
 @keyframes sway{50%{transform:rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.sway{animation:none}}
@@ -128,7 +128,7 @@ footer p{margin:0 0 6px;color:var(--muted)}
   <div>
     <h1>Prendas únicas para personitas únicas</h1>
   </div>
-  <div class="art"><img src="fotos/portada-perchero.jpg" alt="Perchero de madera con ropita de bebé en tonos crema"><svg class="peek" aria-hidden="true"><use href="#frog"/></svg></div>
+  <div class="art"><img class="sl on" src="fotos/portada1.jpg" alt="" ><img class="sl" src="fotos/portada2.jpg" alt="" loading="lazy" ><img class="sl" src="fotos/portada3.jpg" alt="" loading="lazy" ><img class="sl" src="fotos/portada4.jpg" alt="" loading="lazy" ><img class="sl" src="fotos/portada5.jpg" alt="" loading="lazy" ><img class="sl" src="fotos/portada6.jpg" alt="" loading="lazy" ><svg class="peek" aria-hidden="true"><use href="#frog"/></svg></div>
 </div></section>
 
 
@@ -263,5 +263,5 @@ $('#grid').addEventListener('click',e=>{const b=e.target.closest('.sizes button'
 setPal(4);setFont(3);let ni=0;try{ni=+localStorage.getItem('frog')||0}catch(e){}setName(0);let gi=0,li=0;try{gi=+localStorage.getItem('green')||0;li=+localStorage.getItem('logo2')||0}catch(e){}setGreen(2);setLogo(1);setBg(5);draw();
 }
 </script>
-</body>
+<script>(()=>{const L=document.querySelectorAll(".hero .art .sl");let i=0;setInterval(()=>{L[i].classList.remove("on");i=(i+1)%L.length;L[i].classList.add("on")},5000)})();</script></body>
 </html>
