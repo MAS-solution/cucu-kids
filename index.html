@@ -183,8 +183,14 @@ const PAL=[
 // est: '' disponible | 'reservado' | 'vendido' (prendas únicas)
 // g: bebes | ninas | ninos | todos ; c: verano | navidad ; b: badge
 const P=[
-  {a:101,n:'Traje de baño 2 piezas',p:25000,g:'bebes',c:'verano',s:['12-18 m'],f:'art101',b:'Nuevo'},
-  {a:102,n:'Conjunto remera rayada y short de jean',p:26000,g:'bebes',c:'verano',s:['18-24 m'],f:'art102',b:'Nuevo'}];
+  {a:101,n:'Traje de baño 2 piezas',p:25000,g:['bebes','ninos'],c:'verano',s:['12-18 m'],f:'art101'},
+  {a:102,n:'Conjunto remera rayada y short de jean',p:26000,g:'bebes',c:'verano',s:['18-24 m'],f:'art102'},
+  {a:103,n:'Bikini rayada rosa',p:24000,g:'ninas',c:'verano',s:['14'],f:'art103'},
+  {a:104,n:'Malla enteriza manga larga tortugas',p:20000,g:'bebes',c:'verano',s:['12-24 m'],f:'art104'},
+  {a:105,n:'Conjunto cerezas blusa con volados y pantalón',p:30000,g:'ninas',c:'verano',s:['3'],f:'art105'},
+  {a:106,n:'Conjunto cuadrillé con moñitos',p:23000,g:['bebes','ninas'],c:'verano',s:['18-24 m'],f:'art106'},
+  {a:107,n:'Conjunto remera rayada y short rojo',p:20000,g:['bebes','ninos'],c:'verano',s:['12-18 m'],f:'art107'},
+  {a:108,n:'Conjunto remera sol y short rayado',p:28000,g:'ninos',c:'verano',s:['10'],f:'art108'}];
 const FONTS=[
   {n:'Quicksand',d:'redondeada y suave',h:'Quicksand',b:'Quicksand',w:700},
   {n:'Josefin',d:'fina y delicada',h:'Josefin Sans',b:'Nunito Sans',w:600},
@@ -236,7 +242,7 @@ function setFont(i){const t=FONTS[i];root.style.setProperty('--fh',`'${t.h}',san
 $('#menu').innerHTML=MENU.map(([k,l])=>`<button data-k="${k}"${k=='navidad'?' class="red"':''}>${l}</button>`).join('');
 function go(k,scroll){f=k;draw();if(scroll)$('#cat').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 $('#menu').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.k,true)});
-const show=x=>f=='todo'||x.c==f||x.g==f||(x.g=='todos'&&['bebes','ninas','ninos'].includes(f));
+const show=x=>{const g=[].concat(x.g);return f=='todo'||x.c==f||g.includes(f)||(g.includes('todos')&&['bebes','ninas','ninos'].includes(f))};
 function msg(x,i){const t=pick[i]||(x.s.length==1?x.s[0]:null);return `Hola! Me interesa el Art. ${x.a}: ${x.n} (${money(x.p)})${t?', talle '+t:''}. ${x.est=='reservado'?'Está reservado, ¿me avisan si se libera?':'¿Está disponible? ¿Puedo pasar a verlo?'}`+(SITE?`\n\nFoto: ${SITE.replace(/\/?$/,'/')}fotos/${x.f}.jpg`:'')}
 function draw(){
   document.querySelectorAll('#menu button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==f));
