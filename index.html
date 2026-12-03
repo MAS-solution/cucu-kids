@@ -183,13 +183,13 @@ const PAL=[
 // est: '' disponible | 'reservado' | 'vendido' (prendas únicas)
 // g: bebes | ninas | ninos | todos ; c: verano | navidad ; b: badge
 const P=[
-  {a:101,n:'Traje de baño 2 piezas',p:25000,g:['bebes','ninos'],c:'verano',s:['12-18 m'],f:'art101'},
-  {a:102,n:'Conjunto remera rayada y short de jean',p:26000,g:'bebes',c:'verano',s:['18-24 m'],f:'art102'},
+  {a:101,n:'Traje de baño 2 piezas',p:25000,g:'ninos',c:'verano',s:['12-18 m'],f:'art101'},
+  {a:102,n:'Conjunto remera rayada y short de jean',p:26000,g:['ninos','ninas'],c:'verano',s:['18-24 m'],f:'art102'},
   {a:103,n:'Bikini rayada rosa',p:24000,g:'ninas',c:'verano',s:['14'],f:'art103'},
-  {a:104,n:'Malla enteriza manga larga tortugas',p:20000,g:'bebes',c:'verano',s:['12-24 m'],f:'art104'},
+  {a:104,n:'Malla enteriza manga larga tortugas',p:20000,g:['ninos','ninas'],c:'verano',s:['12-24 m'],f:'art104'},
   {a:105,n:'Conjunto cerezas blusa con volados y pantalón',p:30000,g:'ninas',c:'verano',s:['3'],f:'art105'},
-  {a:106,n:'Conjunto cuadrillé con moñitos',p:23000,g:['bebes','ninas'],c:'verano',s:['18-24 m'],f:'art106'},
-  {a:107,n:'Conjunto remera rayada y short rojo',p:20000,g:['bebes','ninos'],c:'verano',s:['12-18 m'],f:'art107'},
+  {a:106,n:'Conjunto cuadrillé con moñitos',p:23000,g:'ninas',c:'verano',s:['18-24 m'],f:'art106'},
+  {a:107,n:'Conjunto remera rayada y short rojo',p:20000,g:'ninos',c:'verano',s:['12-18 m'],f:'art107'},
   {a:108,n:'Conjunto remera sol y short rayado',p:28000,g:'ninos',c:'verano',s:['10'],f:'art108'}];
 const FONTS=[
   {n:'Quicksand',d:'redondeada y suave',h:'Quicksand',b:'Quicksand',w:700},
@@ -197,7 +197,7 @@ const FONTS=[
   {n:'Poppins',d:'moderna y prolija',h:'Poppins',b:'Poppins',w:600},
   {n:'Cormorant',d:'elegante, tipo boutique',h:'Cormorant Garamond',b:'Nunito Sans',w:600}];
 const NAMES=[['frog','Clásica'],['frog2','Dormilona'],['frog3','Solo línea'],['frog4','Con moño'],['frog5','Sentadita']];
-const MENU=[['todo','Todo'],['bebes','Bebés'],['ninas','Niñas'],['ninos','Niños'],['verano','Verano'],['navidad','Navidad']];
+const MENU=[['todo','Todos'],['ninos','Niño'],['ninas','Niña']];
 const CATS=[['bebes','Bebés','0 a 18 meses','body'],['ninas','Niñas','2 a 10 años','vestido'],['ninos','Niños','2 a 12 años','remera'],['navidad','Navidad','Para las fiestas','papanoel']];
 const $=s=>document.querySelector(s), root=document.documentElement;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -246,7 +246,7 @@ const show=x=>{const g=[].concat(x.g);return f=='todo'||x.c==f||g.includes(f)||(
 function msg(x,i){const t=pick[i]||(x.s.length==1?x.s[0]:null);return `Hola! Me interesa el Art. ${x.a}: ${x.n} (${money(x.p)})${t?', talle '+t:''}. ${x.est=='reservado'?'Está reservado, ¿me avisan si se libera?':'¿Está disponible? ¿Puedo pasar a verlo?'}`+(SITE?`\n\nFoto: ${SITE.replace(/\/?$/,'/')}fotos/${x.f}.jpg`:'')}
 function draw(){
   document.querySelectorAll('#menu button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==f));
-  $('#ttl').textContent=f=='todo'?'Todos los productos':MENU.find(m=>m[0]==f)[1];
+  $('#ttl').textContent=f=='todo'?'Todos los productos':'Para '+MENU.find(m=>m[0]==f)[1].toLowerCase();
   const h=P.map((x,i)=>!show(x)?'':`<article class="card${x.est=='vendido'?' sold':''}">
     <div class="ph"><div class="badges">${x.est?`<span class="badge st">${x.est=='vendido'?'Vendido':'Reservado'}</span>`:''}${x.c=='navidad'?'<span class="badge x">Navidad</span>':''}${x.b?`<span class="badge${x.b=='Nuevo'?' n':''}">${esc(x.b)}</span>`:''}</div>
     <img src="fotos/${x.f}.jpg" alt="${esc(x.n)}" loading="lazy"></div>
