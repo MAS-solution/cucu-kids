@@ -111,6 +111,15 @@ footer p{margin:0 0 6px;color:var(--muted)}
 .copy{text-align:center;font-size:13px;color:var(--muted);padding:16px;border-top:1px solid var(--line)}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-block:28px}.hero .art{order:-1;max-height:240px}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.perks .wrap,footer .wrap{grid-template-columns:1fr}.strip span:nth-child(n+2){display:none}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.price{font-size:18px}.card h3{font-size:13px}.top .wa{padding:10px 14px}.logo{--lk:.8}.logo>.fr{width:46px;height:42px}.logo .seal{width:70px;height:70px}.top .wa em{display:none}}
+.hero{background:repeating-linear-gradient(90deg,#eaf0e4 0 20px,#f4f7f0 20px 40px)}
+.hero .wrap{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:clamp(320px,40vw,480px);padding-block:clamp(36px,5vw,64px)}
+.hero .wrap{display:flex;justify-content:center}
+.hcard{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:100%}
+.hfrog{width:clamp(110px,14vw,170px);height:clamp(100px,12.7vw,154px)}
+.hero .hlogo{margin:10px 0 0;font:700 clamp(54px,8vw,96px)/1 Quicksand,sans-serif;color:#7f9a74;letter-spacing:-1px}.hlogo i{font-style:normal;color:#8fb060}
+.hero h1{margin-top:clamp(18px,2.5vw,30px);font:500 clamp(36px,5vw,60px)/1.1 'Cormorant Garamond',serif;color:#3b4a36}
+@media(max-width:760px){.hero .wrap{padding-block:32px}}
+.hero .hsub{margin:10px 0 0;font:italic 500 clamp(24px,3vw,36px)/1.2 'Cormorant Garamond',serif;color:#6f8a63}
 </style>
 </head>
 <body>
@@ -125,10 +134,7 @@ footer p{margin:0 0 6px;color:var(--muted)}
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <div>
-    <h1>Prendas únicas para personitas únicas</h1>
-  </div>
-  <div class="art"><img class="sl on" src="fotos/portada1.jpg" alt="" ><img class="sl" src="fotos/portada2.jpg" alt="" loading="lazy" ><img class="sl" src="fotos/portada3.jpg" alt="" loading="lazy" ><img class="sl" src="fotos/portada4.jpg" alt="" loading="lazy" ><img class="sl" src="fotos/portada5.jpg" alt="" loading="lazy" ><img class="sl" src="fotos/portada6.jpg" alt="" loading="lazy" ><svg class="peek" aria-hidden="true"><use href="#frog"/></svg></div>
+  <div class="hcard"><svg class="hfrog" aria-hidden="true"><use href="#frog"/></svg><p class="hlogo">Cucú <i>kids</i></p><h1>Pequeños detalles, grandes aventuras</h1><p class="hsub">Cada prenda, una historia</p></div>
 </div></section>
 
 
@@ -267,5 +273,5 @@ $('#grid').addEventListener('click',e=>{const b=e.target.closest('.sizes button'
 setPal(4);setFont(3);let ni=0;try{ni=+localStorage.getItem('frog')||0}catch(e){}setName(0);let gi=0,li=0;try{gi=+localStorage.getItem('green')||0;li=+localStorage.getItem('logo2')||0}catch(e){}setGreen(2);setLogo(1);setBg(5);draw();
 }
 </script>
-<script>(()=>{const L=document.querySelectorAll(".hero .art .sl");let i=0;setInterval(()=>{L[i].classList.remove("on");i=(i+1)%L.length;L[i].classList.add("on")},5000)})();</script></body>
+</body>
 </html>
