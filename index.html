@@ -201,7 +201,8 @@ const P=[
   {a:117,n:'Malla enteriza lila con moñitos',p:20000,g:'ninas',c:'verano',s:['12-18 m'],f:'art117'},
   {a:118,n:'Pañal de agua dinosaurios',p:10000,g:['ninos','ninas'],c:'verano',s:['único'],f:'art118'},
   {a:119,n:'Sandalias negras con abrojo',p:30000,g:'ninos',c:'verano',s:['23 (14,7 cm)'],f:'art119'},
-  {a:120,n:'Sandalias cerradas crema y celeste',p:30000,g:'ninos',c:'verano',s:['23 (14,7 cm)'],f:'art120'}];
+  {a:120,n:'Sandalias cerradas crema y celeste',p:30000,g:'ninos',c:'verano',s:['23 (14,7 cm)'],f:'art120'},
+  {a:121,n:'Short de jean con brillitos y flecos',p:25000,g:'ninas',c:'verano',s:['6'],f:'art121'}];
 const FONTS=[
   {n:'Quicksand',d:'redondeada y suave',h:'Quicksand',b:'Quicksand',w:700},
   {n:'Josefin',d:'fina y delicada',h:'Josefin Sans',b:'Nunito Sans',w:600},
@@ -260,7 +261,7 @@ function draw(){
   $('#ttl').textContent=f=='todo'?'Todos los productos':'Para '+MENU.find(m=>m[0]==f)[1].toLowerCase();
   const h=P.map((x,i)=>!show(x)?'':`<article class="card${x.est=='vendido'?' sold':''}">
     <div class="ph"><div class="badges">${x.est?`<span class="badge st">${x.est=='vendido'?'Vendido':'Reservado'}</span>`:''}${x.c=='navidad'?'<span class="badge x">Navidad</span>':''}${x.b?`<span class="badge${x.b=='Nuevo'?' n':''}">${esc(x.b)}</span>`:''}</div>
-    <img src="fotos/${x.f}.jpg?v=3" alt="${esc(x.n)}" loading="lazy"></div>
+    <img src="fotos/${x.f}.jpg?v=4" alt="${esc(x.n)}" loading="lazy"></div>
     <h3>${esc(x.n)}</h3><div class="art-n">Art. ${x.a}</div><div class="price">${money(x.p)}</div>
     ${x.s.length==1?`<div class="one">Talle ${esc(x.s[0])} · prenda única</div>`:`<div class="sizes" data-i="${i}">${x.s.map(s=>`<button aria-pressed="${pick[i]==s}">${esc(s)}</button>`).join('')}</div>`}
     ${x.est=='vendido'?'<span class="wa off">Vendido</span>':`<a class="wa" href="${wa(msg(x,i))}" target="_blank" rel="noopener">${x.est=='reservado'?'Avisarme si se libera':pick[i]?'Consultar talle '+esc(pick[i]):'Consultar'}</a>`}</article>`).join('');
