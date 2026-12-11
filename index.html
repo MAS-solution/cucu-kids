@@ -182,7 +182,7 @@ const PAL=[
 // est: '' disponible | 'reservado' | 'vendido' (prendas únicas)
 // g: bebes | ninas | ninos | todos ; c: verano | navidad ; b: badge
 const P=[
-  {a:101,n:'Traje de baño 2 piezas',p:25000,g:'ninos',c:'verano',s:['12-18 m'],f:'art101'},
+  {a:101,n:'Traje de baño 2 piezas',p:25000,g:'ninos',c:'verano',s:['12-18 m'],f:'art101',est:'agotado'},
   {a:102,n:'Conjunto remera rayada y short de jean',p:26000,g:'ninos',c:'verano',s:['3'],f:'art102'},
   {a:103,n:'Bikini rayada rosa',p:25000,g:'ninas',c:'verano',s:['16'],f:'art103'},
   {a:104,n:'Malla enteriza manga larga tortugas',p:20000,g:['ninos','ninas'],c:'verano',s:['12-24 m'],f:'art104'},
@@ -259,12 +259,12 @@ function msg(x,i){const t=pick[i]||(x.s.length==1?x.s[0]:null);return `Hola! Me 
 function draw(){
   document.querySelectorAll('#menu button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==f));
   $('#ttl').textContent=f=='todo'?'Todos los productos':'Para '+MENU.find(m=>m[0]==f)[1].toLowerCase();
-  const h=P.map((x,i)=>!show(x)?'':`<article class="card${x.est=='vendido'?' sold':''}">
-    <div class="ph"><div class="badges">${x.est?`<span class="badge st">${x.est=='vendido'?'Vendido':'Reservado'}</span>`:''}${x.c=='navidad'?'<span class="badge x">Navidad</span>':''}${x.b?`<span class="badge${x.b=='Nuevo'?' n':''}">${esc(x.b)}</span>`:''}</div>
+  const h=P.map((x,i)=>!show(x)?'':`<article class="card${x.est=='vendido'||x.est=='agotado'?' sold':''}">
+    <div class="ph"><div class="badges">${x.est?`<span class="badge st">${x.est=='vendido'?'Vendido':x.est=='agotado'?'Agotado':'Reservado'}</span>`:''}${x.c=='navidad'?'<span class="badge x">Navidad</span>':''}${x.b?`<span class="badge${x.b=='Nuevo'?' n':''}">${esc(x.b)}</span>`:''}</div>
     <img src="fotos/${x.f}.jpg?v=4" alt="${esc(x.n)}" loading="lazy"></div>
     <h3>${esc(x.n)}</h3><div class="art-n">Art. ${x.a}</div><div class="price">${money(x.p)}</div>
     ${x.s.length==1?`<div class="one">Talle ${esc(x.s[0])} · prenda única</div>`:`<div class="sizes" data-i="${i}">${x.s.map(s=>`<button aria-pressed="${pick[i]==s}">${esc(s)}</button>`).join('')}</div>`}
-    ${x.est=='vendido'?'<span class="wa off">Vendido</span>':`<a class="wa" href="${wa(msg(x,i))}" target="_blank" rel="noopener">${x.est=='reservado'?'Avisarme si se libera':pick[i]?'Consultar talle '+esc(pick[i]):'Consultar'}</a>`}</article>`).join('');
+    ${x.est=='vendido'||x.est=='agotado'?`<span class="wa off">${x.est=='agotado'?'Agotado':'Vendido'}</span>`:`<a class="wa" href="${wa(msg(x,i))}" target="_blank" rel="noopener">${x.est=='reservado'?'Avisarme si se libera':pick[i]?'Consultar talle '+esc(pick[i]):'Consultar'}</a>`}</article>`).join('');
   $('#grid').innerHTML=h||'<p class="empty">Pronto vamos a sumar prendas acá.</p>';}
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.sizes button');if(!b)return;const i=b.parentNode.dataset.i,s=b.textContent;pick[i]=pick[i]==s?null:s;draw()});
 setPal(4);setFont(3);let ni=0;try{ni=+localStorage.getItem('frog')||0}catch(e){}setName(0);let gi=0,li=0;try{gi=+localStorage.getItem('green')||0;li=+localStorage.getItem('logo2')||0}catch(e){}setGreen(2);setLogo(1);setBg(5);draw();
