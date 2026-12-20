@@ -96,6 +96,17 @@ nav.menu .red{color:var(--xmas)}
 .sizes button{min-width:40px;min-height:36px;padding:3px 9px;border-radius:8px;border:1.5px solid var(--line);background:transparent;font-size:13px;font-weight:800}
 .sizes button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .card .wa{margin-top:4px;min-height:42px;font-size:14px;padding:8px 14px}
+.promo{background:var(--xmas);color:#fff;position:relative;overflow:hidden}
+.promo .wrap{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,34px);padding-block:clamp(18px,3vw,28px);text-align:center;flex-wrap:wrap}
+.promo .fr{width:clamp(54px,8vw,84px);height:auto;aspect-ratio:64/58;flex:none;animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
+.promo .t1{display:block;font:italic 600 clamp(20px,2.6vw,28px)/1 'Cormorant Garamond',serif;opacity:.95}
+.promo .t2{display:block;font:800 clamp(44px,8vw,84px)/1 var(--fb);letter-spacing:-.02em;margin:4px 0}
+.promo .t2 small{font-size:.42em;letter-spacing:.06em;vertical-align:.55em;margin-left:6px}
+.promo .t3{display:block;font-size:clamp(14px,1.6vw,17px);font-weight:700;opacity:.95}
+.promo .dots{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.18) 2px,transparent 2.5px) 0 0/26px 26px;pointer-events:none}
+.badge.off{background:var(--xmas);color:#fff}
+@media(max-width:600px){.promo .fr:last-of-type{display:none}.promo .wrap{flex-wrap:nowrap;gap:12px}}
+.price s{font-size:.7em;color:var(--muted);font-weight:500;margin-right:6px}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
 /* beneficios */
 .perks{background:var(--tint);border-block:1px solid var(--line)}
@@ -133,6 +144,11 @@ footer p{margin:0 0 6px;color:var(--muted)}
   <div class="art"><img class="sl on" src="fotos/portada1.jpg" alt="" ><img class="sl" src="fotos/portada2.jpg" alt="" loading="lazy" ><img class="sl" src="fotos/portada3.jpg?v=2" alt="" loading="lazy" ><img class="sl" src="fotos/portada4.jpg" alt="" loading="lazy" ><img class="sl" src="fotos/portada5.jpg" alt="" loading="lazy" ><img class="sl" src="fotos/portada6.jpg" alt="" loading="lazy" ><svg class="peek" aria-hidden="true"><use href="#frog"/></svg></div>
 </div></section>
 
+<section class="promo" aria-label="Promoción"><div class="dots"></div><div class="wrap">
+  <svg class="fr" aria-hidden="true"><use href="#frog"/></svg>
+  <div><span class="t1">¡Desde hoy!</span><span class="t2">20% <small>OFF</small></span><span class="t3">En todas las prendas · Precios ya rebajados</span></div>
+  <svg class="fr" aria-hidden="true" style="transform:scaleX(-1)"><use href="#frog"/></svg>
+</div></section>
 
 <main class="sec" id="cat"><div class="wrap">
   <div class="bar"><h2 id="ttl">Todos los productos</h2></div>
@@ -191,7 +207,7 @@ const P=[
   {a:107,n:'Conjunto remera rayada y short rojo',p:20000,g:'ninos',c:'verano',s:['3'],f:'art107'},
   {a:108,n:'Conjunto remera sol y short rayado',p:28000,g:'ninos',c:'verano',s:['12'],f:'art108'},
   {a:109,n:'Conjunto camisa rayada y short blanco',p:22000,g:'ninos',c:'verano',s:['4'],f:'art109'},
-  {a:110,n:'Conjunto rojo con moños',p:30000,g:'ninas',c:'verano',s:['4'],f:'art110'},
+  {a:110,n:'Conjunto rojo con moños',p:30000,g:'ninas',c:'verano',s:['4'],f:'art110',est:'agotado'},
   {a:111,n:'Conjunto cuadrillé verde con puntilla',p:22000,g:'ninas',c:'verano',s:['4'],f:'art111'},
   {a:112,n:'Bikini estrellas de mar',p:25000,g:'ninas',c:'verano',s:['14'],f:'art112'},
   {a:113,n:'Malla enteriza estrellas de mar con gorrito',p:25000,g:'ninas',c:'verano',s:['12-18 m'],f:'art113'},
@@ -214,6 +230,8 @@ const CATS=[['bebes','Bebés','0 a 18 meses','body'],['ninas','Niñas','2 a 10 a
 const $=s=>document.querySelector(s), root=document.documentElement;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+n.toLocaleString('es-AR');
+const DESC=20; // % de descuento en toda la tienda (0 = sin promo)
+const pr=x=>Math.round(x.p*(100-DESC)/100/100)*100;
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 const range=s=>s.length>1?s[0]+' a '+s[s.length-1]:s[0];
 let f='todo'; const pick={};
@@ -255,14 +273,14 @@ $('#menu').innerHTML=MENU.map(([k,l])=>`<button data-k="${k}"${k=='navidad'?' cl
 function go(k,scroll){f=k;draw();if(scroll)$('#cat').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 $('#menu').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.k,true)});
 const show=x=>{const g=[].concat(x.g);return f=='todo'||x.c==f||g.includes(f)||(g.includes('todos')&&['bebes','ninas','ninos'].includes(f))};
-function msg(x,i){const t=pick[i]||(x.s.length==1?x.s[0]:null);return `Hola! Me interesa el Art. ${x.a}: ${x.n} (${money(x.p)})${t?', talle '+t:''}. ${x.est=='reservado'?'Está reservado, ¿me avisan si se libera?':'¿Está disponible? ¿Puedo pasar a verlo?'}`+(SITE?`\n\nFoto: ${SITE.replace(/\/?$/,'/')}fotos/${x.f}.jpg`:'')}
+function msg(x,i){const t=pick[i]||(x.s.length==1?x.s[0]:null);return `Hola! Me interesa el Art. ${x.a}: ${x.n} (${money(pr(x))}${DESC?' con el '+DESC+'% OFF':''})${t?', talle '+t:''}. ${x.est=='reservado'?'Está reservado, ¿me avisan si se libera?':'¿Está disponible? ¿Puedo pasar a verlo?'}`+(SITE?`\n\nFoto: ${SITE.replace(/\/?$/,'/')}fotos/${x.f}.jpg`:'')}
 function draw(){
   document.querySelectorAll('#menu button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==f));
   $('#ttl').textContent=f=='todo'?'Todos los productos':'Para '+MENU.find(m=>m[0]==f)[1].toLowerCase();
   const h=P.map((x,i)=>!show(x)?'':`<article class="card${x.est=='vendido'||x.est=='agotado'?' sold':''}">
-    <div class="ph"><div class="badges">${x.est?`<span class="badge st">${x.est=='vendido'?'Vendido':x.est=='agotado'?'Agotado':'Reservado'}</span>`:''}${x.c=='navidad'?'<span class="badge x">Navidad</span>':''}${x.b?`<span class="badge${x.b=='Nuevo'?' n':''}">${esc(x.b)}</span>`:''}</div>
+    <div class="ph"><div class="badges">${x.est?`<span class="badge st">${x.est=='vendido'?'Vendido':x.est=='agotado'?'Agotado':'Reservado'}</span>`:''}${DESC&&!x.est?`<span class="badge off">-${DESC}%</span>`:''}${x.c=='navidad'?'<span class="badge x">Navidad</span>':''}${x.b?`<span class="badge${x.b=='Nuevo'?' n':''}">${esc(x.b)}</span>`:''}</div>
     <img src="fotos/${x.f}.jpg?v=4" alt="${esc(x.n)}" loading="lazy"></div>
-    <h3>${esc(x.n)}</h3><div class="art-n">Art. ${x.a}</div><div class="price">${money(x.p)}</div>
+    <h3>${esc(x.n)}</h3><div class="art-n">Art. ${x.a}</div><div class="price">${DESC?`<s>${money(x.p)}</s>`:''}${money(pr(x))}</div>
     ${x.s.length==1?`<div class="one">Talle ${esc(x.s[0])} · prenda única</div>`:`<div class="sizes" data-i="${i}">${x.s.map(s=>`<button aria-pressed="${pick[i]==s}">${esc(s)}</button>`).join('')}</div>`}
     ${x.est=='vendido'||x.est=='agotado'?`<span class="wa off">${x.est=='agotado'?'Agotado':'Vendido'}</span>`:`<a class="wa" href="${wa(msg(x,i))}" target="_blank" rel="noopener">${x.est=='reservado'?'Avisarme si se libera':pick[i]?'Consultar talle '+esc(pick[i]):'Consultar'}</a>`}</article>`).join('');
   $('#grid').innerHTML=h||'<p class="empty">Pronto vamos a sumar prendas acá.</p>';}
